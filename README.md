@@ -10,4 +10,4 @@ Giải nén và mở index.html bằng trình duyệt. Không cần cài đặt,
 Mỗi câu đúng được 0,2 điểm. Phần viết so khớp câu mẫu, không hiểu mọi cách diễn đạt. Đáp án nằm trong mã nguồn nên chỉ dùng để tự ôn tập.
 
 Mã nguồn theo giấy phép MIT. Khi chia sẻ lại, giữ tệp LICENSE. Các tài liệu bên ngoài như sách và phiếu gốc của trường không đi kèm giấy phép này.
-https://cokkiezzzz123.github.io/engleis/ link ddaay 6767
+(https://cokkiezzzz123.github.io/engleis/hub.html) link ddaay 6767
