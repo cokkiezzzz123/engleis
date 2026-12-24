@@ -1,0 +1,300 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>English 6 · Thi thử cuối kì I</title>
+
+<style>
+
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172943;font:16px/1.55 Arial,sans-serif}
+header{background:white;border-bottom:1px solid #dae1eb;position:sticky;top:0;z-index:3}
+nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav,main{width:min(1140px,93%);margin:auto}
+nav{height:72px}
+nav b{font-size:20px;letter-spacing:-.6px}
+i{font-style:normal;background:#214cc2;color:white;padding:6px 10px;border-radius:10px}
+#clock{font:bold 20px monospace;background:#eff3fc;padding:10px 16px;border-radius:12px}
+.tiny,small{font-size:14px;color:#546781}
+main{padding:28px 0}
+#hero{background:#152c55;color:white;position:relative;overflow:hidden;padding:36px 5%;border-radius:24px;margin-bottom:24px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.4px;line-height:1.18;margin-top:14px}
+#hero p{color:#dfebff}
+#hero svg{position:absolute;right:3%;top:4%;width:34%;height:94%}
+#hero div{position:relative}
+strong{color:#8ae7cc;font-size:13px;letter-spacing:2px}
+button{font:inherit;font-size:15px;font-weight:bold;color:inherit;background:white;border:1px solid #d5deeb;border-radius:12px;padding:11px 16px;cursor:pointer}
+button:hover:not(:disabled){border-color:#2555d3;box-shadow:0 2px 8px #173b7d13}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#244fc0;color:white;border-color:transparent}
+.go{background:#91edd0;color:#102f41;border:0;padding:14px 24px;margin-top:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px;align-items:start}
+article,aside,dialog{background:white;border:1px solid #dde4ef;border-radius:20px;padding:26px;box-shadow:0 4px 14px #17365205}
+aside{padding:21px}
+h2{font-size:21px;line-height:1.45}
+h3{margin:0 0 10px;font-size:17px}
+.tag{color:#204fb9;background:#edf3ff;font-size:14px;font-weight:bold;padding:6px 11px;border-radius:9px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;margin:10px 0;text-align:left;font-size:17px;font-weight:400;padding:13px}
+.opt b{background:#f0f3f8;border-radius:9px;padding:4px 10px;font-size:15px}
+.sel,.filled{background:#eaf1ff;border-color:#6f94ee;color:#1746ae}
+.sel b{background:#2453c7;color:white}
+.ok{background:#dcfaef;border-color:#72c9ac;color:#086149}
+.bad{background:#fff0ec;border-color:#eaa28f;color:#9c3523}
+.mark{background:#fff5cc;color:#865804;border-color:#ecbc43}
+u{font-weight:bold;text-decoration-thickness:2px;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}
+.grid button{padding:7px 0;border-radius:8px;font-size:14px;position:relative}
+.current{outline:2px solid #224db8;outline-offset:1px}
+.flag:after{content:'';width:8px;height:8px;position:absolute;right:1px;top:1px;border-radius:50%;background:#f1a616}
+footer{border-top:1px solid #e4e9f2;margin-top:24px;padding-top:18px}
+progress{accent-color:#2353c5;width:100%;height:12px;margin-top:10px}
+section{background:#f5f7fc;border-radius:14px;padding:18px;margin:16px 0;line-height:1.65}
+section p:last-child{margin:0}
+mark{background:#ffea98;padding:3px}
+.exp{margin-top:16px;padding:16px;border-radius:12px;overflow-wrap:anywhere}
+textarea{width:100%;font:inherit;padding:14px;border:1px solid #94abcb;border-radius:12px;min-height:115px}
+dialog{max-width:min(92vw,440px);color:inherit}
+dialog::backdrop{background:#10234580}
+.full{width:100%;margin-top:12px}
+#jump{display:none}
+#topline{margin-bottom:18px}
+#map{scroll-margin-top:85px}
+#paper{scroll-margin-top:85px}
+
+@media(max-width:810px){.layout{grid-template-columns:100%}
+#hero svg{display:none}
+#jump{display:block}
+nav{height:60px}
+nav b{font-size:17px}
+nav small{display:none}
+article,aside{padding:16px}
+#hero{padding:24px 18px}
+main{padding:14px 0}
+button{padding:10px;font-size:14px}
+h2{font-size:18px}
+.grid{grid-template-columns:repeat(5,1fr)}
+#clock{font-size:17px;padding:9px}
+section{padding:13px}
+.opt{font-size:16px}
+#topline{flex-wrap:wrap}
+}
+
+
+.source{display:block;text-align:center;margin:24px;color:#274fb9;font-weight:600}
+
+/* Keep the question and task instructions legible on small screens. */
+#paper h2 {font-size:clamp(1.375rem,2.3vw,1.75rem);line-height:1.4;margin:20px 0;font-weight:700}
+#paper .instruction {font-size:clamp(1.25rem,2vw,1.5rem);font-weight:700;line-height:1.55;padding:14px 16px;background:#eef3ff;border-radius:12px}
+#paper .similar {--accent:#075e54;background:#e4f8f3}
+#paper .opposite {--accent:#9b3414;background:#fff0e5}
+#paper .instruction strong {display:inline-block;font-size:1.05em;letter-spacing:.02em;padding:0 .36em;border-radius:6px;background:var(--accent);color:white;white-space:nowrap}
+#paper .similar + h2 u {color:#075e54}
+#paper .opposite + h2 u {color:#9b3414}
+#paper section,#paper textarea {font-size:1.125rem}
+#paper h3 {font-size:1.3rem}
+#paper .opt {font-size:clamp(1.125rem,1.7vw,1.25rem)}
+#paper .opt b {font-size:1.05rem}
+#paper .exp {font-size:1.125rem}
+
+</style><style>
+[data-theme=dark]{color-scheme:dark}
+.study-link{color:#2753ac;font-weight:750}.study-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.study-nav button{margin-left:auto}
+[data-theme=dark] .study-link{color:#9dc4ff}[data-theme=dark] body{background:#101a29;color:#eaf0fa}
+[data-theme=dark] .english header,[data-theme=dark] .english article,[data-theme=dark] .english aside,[data-theme=dark] .english dialog,[data-theme=dark] .english button:not(.primary):not(.go){background:#182739;color:#eaf0fa;border-color:#4d637e}
+[data-theme=dark] .english section,[data-theme=dark] .english textarea,[data-theme=dark] .english #clock,[data-theme=dark] .english .opt b,[data-theme=dark] .english .tag,[data-theme=dark] .english #paper .instruction{background:#223750;color:#edf4ff;border-color:#607b98}
+[data-theme=dark] .english .source,[data-theme=dark] .english small,[data-theme=dark] .english .tiny{color:#b9cbe4}
+[data-theme=dark] .english .opt.sel,[data-theme=dark] .english .grid .filled{outline:2px solid #91b8ff}
+[data-theme=dark] .english button.ok,[data-theme=dark] .english .exp.ok{background:#153f34;color:#c9ffe8;border-color:#6ecbae}
+[data-theme=dark] .english button.bad,[data-theme=dark] .english .exp.bad{background:#542925;color:#ffe3db;border-color:#fa9c8f}
+[data-theme=dark] .english #paper .similar+h2 u,[data-theme=dark] .english #paper .opposite+h2 u{color:#b0d8ff}
+[data-theme=dark] .gdcd{--bg:#101a29;--paper:#182739;--ink:#eaf0fa;--muted:#b9cbe4;--accent:#8ddedb;--border:#61778b;background:var(--bg);color:var(--ink)}
+[data-theme=dark] .gdcd .bar,[data-theme=dark] .gdcd button:not(.primary){background:var(--paper)}
+[data-theme=dark] .gdcd .primary{color:#0b2930}
+[data-theme=dark] .gdcd .choice:has(:checked){background:#254657}
+[data-theme=dark] .gdcd .review{background:#153f34;color:#c9ffe8}
+[data-theme=dark] .gdcd .review.miss{background:#473322;color:#ffe6ba}
+[data-theme=dark] .gdcd .urgent{color:#ffad9d}
+
+</style><script>
+/* SPDX-License-Identifier: MIT */
+window.PracticeHub=(()=>{
+ const themeKey='engleis.hub.theme.v1', historyKey='engleis.hub.scores.v1';
+ const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ const get=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+ const set=(key,value)=>{try{localStorage.setItem(key,value);return true;}catch{return false;}};
+ function theme(value){document.documentElement.dataset.theme=value;document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(value==='dark'));});}
+ theme(get(themeKey)||sys());
+ document.addEventListener('DOMContentLoaded',()=>{theme(get(themeKey)||sys());document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';set(themeKey,next);theme(next);}));});
+ function history(){try{const rows=JSON.parse(get(historyKey)||'[]');return Array.isArray(rows)?rows.filter(x=>x&&(x.subject==='english'||x.subject==='gdcd'||x.subject==='la')&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total&&Number.isFinite(x.date)):[];}catch{return [];}}
+ function save(subject,id,correct,total,date=Date.now()){
+  const rows=history();if(rows.some(x=>x.subject===subject&&x.id===id))return true;
+  return set(historyKey,JSON.stringify([{subject,id,correct,total,date},...rows].slice(0,100)));
+ }
+ return {history,save};
+})();
+
+</script><body class="english">
+<header><nav><b><i>e6</i>　English 6</b><small>GLOBAL SUCCESS　 /　UNITS 4–6</small><span id=clock>90:00</span><button id=submit hidden onclick="ask(false)" class=primary>Nộp bài</button></nav></header>
+<main><div class="study-nav"><a class="study-link" href="./index.html">← Chọn môn</a><button type="button" data-theme-toggle aria-pressed="false">Chế độ tối</button></div><div id=hero></div><div id=bodybox></div></main>
+<dialog id=modal><h2 id=title></h2><p id=message></p><div class=row><button onclick="modal.close()">Quay lại</button><button id=confirmBtn class=primary></button></div></dialog>
+<script>
+const rows=`book*s*|map*s*|mountain*s*|accident*s*|C|Mountains có /z/ sau /n/. Ba từ kia có /s/ sau /k/, /p/ hoặc /t/.
+watch*es*|wash*es*|box*es*|mak*es*|D|Makes kết thúc bằng /ks/. Ba từ kia thêm một âm tiết /ɪz/.
+laugh*s*|play*s*|help*s*|stop*s*|B|Plays có /z/ sau nguyên âm. Laughs có /s/ sau /f/, helps và stops có /s/ sau /p/.
+w*o*nderful|c*o*mpass|h*o*mework|s*o*mething|C|Home có /əʊ/ trong tiếng Anh Anh. Ba âm o còn lại là /ʌ/.
+sh*o*p|cl*o*ck|bl*o*ssom|n*o*se|D|Nose có /əʊ/. Ba từ kia có /ɒ/ theo giọng Anh Anh.
+waterfall|cathedral|expensive|convenient|A|WATerfall nhấn âm đầu. CaTHEdral, exPENsive và conVENient nhấn âm hai.
+backpack|landscape|explore|compass|C|ExPLORE nhấn âm hai. BACKpack, LANDscape và COMpass nhấn âm đầu.
+fantastic|beautiful|pollution|tradition|B|BEAUtiful nhấn âm đầu. FanTAStic, polLUtion và traDItion nhấn âm hai.
+My sister has ___ hair.|black long curly|curly long black|long curly black|long black curly|C|Tả tóc theo thứ tự độ dài → hình dạng → màu sắc.
+My grandparents live in a ___ house near the mountains.|beautiful small wooden|wooden beautiful small|small wooden beautiful|beautiful wooden small|A|Nhận xét (beautiful) đứng trước kích thước (small) và chất liệu (wooden).
+Visitors ___ touch the paintings in this museum. It is strictly prohibited.|should|shouldn't|must|mustn't|D|Strictly prohibited nghĩa là nghiêm cấm. Dùng mustn't + động từ nguyên thể.
+You look tired. I think you ___ go to bed earlier tonight.|mustn't|should|shouldn't|are|B|Đây là lời khuyên đi ngủ sớm nên dùng should.
+How ___ information do you know about Ha Long Bay?|many|some|much|a few|C|Information không đếm được nên hỏi lượng bằng How much.
+The streets in my neighbourhood are ___ than those in the city centre.|more quietter|quietest|quieter|more quieter|C|Than báo hiệu so sánh hơn. Quiet thêm -er, không thêm more cùng lúc.
+Excuse me. Could you tell me ___ to the nearest railway station?|the way|the road|the street|the direction of|A|Cụm hỏi đường quen thuộc là tell me the way to + địa điểm.
+We need to bring a ___ when we go camping so that we can find the right direction.|plaster|sleeping bag|compass|suncream|C|Find the right direction nghĩa là tìm đúng hướng. Compass là la bàn.
+My neighbourhood is very *peaceful* in the early morning.|noisy|quiet|crowded|exciting|B|Peaceful nghĩa là yên bình, gần nghĩa nhất với quiet.
+Ha Long Bay is *famous* for its beautiful limestone islands.|well-known|expensive|convenient|unusual|A|Famous và well-known đều có nghĩa là nổi tiếng.
+The streets in the old town are quite *narrow*.|small|crowded|wide|short|C|Narrow là hẹp, trái nghĩa với wide là rộng.
+Living near the city centre is very *convenient*.|comfortable|inconvenient|interesting|modern|B|Tiền tố in- đảo nghĩa convenient (thuận tiện) thành inconvenient (bất tiện).
+Put sentences a–c in the correct order.|a – b – c|b – c – a|c – b – a|b – a – c|D|Bị lạc (b) → bố dùng bản đồ và la bàn tìm đường (a) → cả nhà đến thác (c).
+Choose the best ending for the story.|We decided to cancel our trip because we could not find the waterfall.|Despite the small problem, we had a wonderful time enjoying the beautiful scenery.|My father forgot to bring both the compass and the map.|Before leaving home, we prepared some food for the journey.|B|Cả nhà đã đến thác. B khép lại chuyến đi, A và C mâu thuẫn với câu chuyện, D quay lại lúc chuẩn bị.
+decorate|decorating|decorated|decorates|B|Spend time + V-ing. Decorating song song với cleaning.
+many|a few|some|an|C|Food ở đây không đếm được. Some dùng được với danh từ không đếm được.
+shouldn't|mustn't|should|can't|C|Chúc Tết người lớn là việc nên làm, nên chọn should.
+much|many|a little|any|B|Activities là danh từ đếm được số nhiều trong câu khẳng định.
+but|although|because|or|C|Vế sau giải thích lí do mặc quần áo mới nên dùng because.
+for|in|at|with|D|Spend time with someone nghĩa là dành thời gian với ai.
+What does this sign mean?|Visitors should bring their cameras.|Visitors mustn't take photos inside the exhibition hall.|Visitors can take photos without using a flash.|Visitors must leave the exhibition hall immediately.|B|No photography cấm chụp ảnh, kể cả khi không dùng đèn flash.
+What does this notice mean?|Students can visit the library on Sunday morning.|The library closes at 5 p.m. every day.|Students can visit the library on Saturday morning.|Students must return their books after the holidays.|C|Thứ Bảy thư viện mở từ 8 giờ đến 11 giờ 30. Chủ nhật đóng cửa.
+What is the passage mainly about?|The disadvantages of living in a big city.|Daniel's hometown and his efforts to protect its environment.|Different kinds of seafood in Daniel's hometown.|The history of a traditional market.|B|B bao quát cả phần giới thiệu quê hương và hoạt động bảo vệ môi trường.
+Why does Daniel like the park?|Because it is next to his school.|Because it has many shops and restaurants.|Because it has tall trees and a large playground.|Because tourists often visit it.|C|Đoạn hai nêu hai lí do sau because là nhiều cây cao và sân chơi rộng.
+What does “It” in “It is about two kilometres from my house” refer to?|the market|the beach|the park|the town|B|Câu ngay trước giới thiệu a beautiful beach. It thay cho bãi biển đó.
+What problem does Daniel mention?|Some tourists leave rubbish on the beach.|There are too many schools in his town.|The beach is too far from his house.|The seafood is too expensive.|A|Sau However, Daniel kể một số du khách để lại rác trên bãi biển.
+Which statement is *NOT TRUE*?|Daniel lives near the coast.|Daniel plays football with his friends.|Daniel and his classmates clean the beach every Sunday.|Many tourists visit the beach in summer.|C|Bài viết ghi every Saturday morning. C đổi thứ Bảy thành Chủ nhật.
+What can we learn from the passage?|Only tourists should protect the environment.|Small actions can help improve the environment.|Children cannot help protect their neighbourhood.|Living in a city is always better than living in a town.|B|Câu cuối nhấn mạnh hành động nhỏ cũng tạo ra thay đổi lớn.
+D|Sau câu đi bằng xe khách là thông tin về thời gian di chuyển, trước khi đến nơi.
+B|Trời lạnh hơn Hà Nội nên mang đủ quần áo ấm là điều may mắn.
+A|They ở câu tiếp theo chỉ những người dân địa phương vừa gặp.
+C|Câu cuối tổng kết chuyến đi và bày tỏ mong muốn quay lại.
+Students are required to wear uniforms at school. (MUST)|Students must wear uniforms at school.|Are required to diễn tả quy định bắt buộc. Dùng must + wear.
+It is a good idea for you to help your parents before Tet. (SHOULD)|You should help your parents before Tet.|It is a good idea diễn tả lời khuyên. Dùng should + help.
+The bookstore is to the left of the supermarket. (RIGHT)|The supermarket is to the right of the bookstore.|Đổi vị trí hai chủ thể thì left phải chuyển thành right.|The supermarket is on the right of the bookstore.
+Why don't we visit Ha Long Bay this summer? (ABOUT)|How about visiting Ha Long Bay this summer?|Sau How about dùng động từ thêm -ing.|How about we visit Ha Long Bay this summer?
+The countryside is quieter than the city. (AS)|The city is not as quiet as the countryside.|Đổi chủ thể và dùng not as + tính từ gốc + as.|The city isn't as quiet as the countryside.
+a / has / beautiful / small / wooden / house / My uncle / .|My uncle has a beautiful small wooden house.|Chủ ngữ số ít My uncle đi với has. Thứ tự là nhận xét → kích thước → chất liệu.
+anything / Is / special / there / people / should / at / do / Tet / ?|Is there anything special people should do at Tet?|Tính từ đứng sau anything. Mệnh đề people should do bổ nghĩa cho anything special.|Is there anything special at Tet people should do?
+more / is / Living / expensive / in / the countryside / than / the city / in / living / .|Living in the city is more expensive than living in the countryside.|Hai cụm Living in… được nối bằng is more expensive than. Đề không ấn định nơi nào đắt hơn nên chấp nhận cả hai chiều.|Living in the countryside is more expensive than living in the city.
+the / Could / nearest / me / way / you / to / the / tell / post office / ?|Could you tell me the way to the nearest post office?|Cấu trúc hỏi đường là Could you tell me the way to…?
+mustn't / rubbish / because / We / throw / the environment / it / pollutes / on / the beach / .|We mustn't throw rubbish on the beach because it pollutes the environment.|Mustn't + throw diễn tả điều cấm. Because dẫn lí do, it đi với pollutes.|Because it pollutes the environment, we mustn't throw rubbish on the beach.`.split('\n').map(x=>x.split('|'))
+const texts=[
+[21,22,'A family trip',`Last Sunday, my family decided to visit a famous waterfall in the mountains. However, something unexpected happened on our way there.
+a. Luckily, my father had brought a compass and a map, so he helped us find the correct path.
+b. We took a wrong turn and got lost in the forest.
+c. After following the correct path for thirty minutes, we finally reached the waterfall.`],
+[23,28,'How to have a wonderful Tet holiday',`Tet is one of the most important traditional festivals in Viet Nam. Before Tet, people usually spend a lot of time cleaning and (23) ___ their houses.
+Many families buy peach blossoms and prepare (24) ___ traditional food. Children are especially excited because they can receive lucky money from their relatives.
+During Tet, children (25) ___ say good wishes to older people. They should also behave well and help their parents with housework.
+There are (26) ___ interesting activities during Tet, such as visiting relatives, watching fireworks and playing traditional games. People often wear new clothes (27) ___ they want to welcome a new beginning.
+Tet is a wonderful opportunity for family members to spend time (28) ___ one another.`],
+[29,29,'⦸  NO PHOTOGRAPHY','Inside the exhibition hall'],
+[30,30,'School library',`Monday – Friday: 8:00 a.m. – 5:00 p.m.
+Saturday: 8:00 a.m. – 11:30 a.m.
+Sunday: CLOSED
+Please return all books before leaving for the holidays.`],
+[31,36,'A special place to live',`My name is Daniel, and I live in a small town near the coast. Although my town is not as modern as a big city, it is a wonderful place to live.
+There are several small shops, a traditional market and a beautiful park in my neighbourhood. The park is my favourite place because it has many tall trees and a large playground. Every afternoon, my friends and I go there to play football or ride our bikes.
+One of the most popular attractions in my town is a beautiful beach. It is about two kilometres from my house. During the summer, many tourists come here to swim and enjoy the fresh seafood. However, some visitors leave rubbish on the beach, which makes the environment dirty.
+To solve this problem, my classmates and I organise a clean-up activity every Saturday morning. We collect plastic bottles, bags and other rubbish. We also put up signs to remind visitors to keep the beach clean.
+I believe everyone should protect the environment. Even small actions can make a big difference to the place where we live.`],
+[37,40,'A trip to Sapa',`Last winter, my family went on a holiday to Sapa. We travelled there by coach early in the morning. (37) ___.
+When we arrived, the weather was much colder than in Hanoi. (38) ___.
+The next morning, we visited a beautiful village near the mountains. (39) ___. They showed us how to make some traditional dishes.
+Before returning home, we bought some local products and took many photos. (40) ___.`]]
+const bank=['We met some friendly local people there.','Fortunately, we had brought enough warm clothes.','It was an unforgettable trip, and I hope to visit Sapa again.','The journey took nearly six hours.']
+
+</script>
+<script>
+const MINUTES = 90;
+
+const $=s=>document.getElementById(s), letters='ABCD', key='e6exam20261222',groups=['Phonetics','Language focus','Reading','Writing'],group=n=>n<=8?0:n<=20?1:n<=40?2:3
+const art=`<svg viewBox="0 0 330 250" aria-hidden="true"><circle cx="165" cy="122" r="112" fill="#23477d"/><g transform="rotate(-9 160 120)"><rect x="80" y="31" width="158" height="199" rx="14" fill="#88ebd0"/><rect x="75" y="23" width="158" height="199" rx="14" fill="#fffdf7"/><path d="M99 23v199" stroke="#eecac1" stroke-width="2"/><path d="M70 51h15m-15 29h15m-15 29h15m-15 29h15m-15 29h15m-15 29h15" stroke="#7299e9" stroke-width="7" stroke-linecap="round"/><text x="116" y="94" fill="#234bb5" font-size="54" font-weight="bold">Aa</text><path d="M118 121h91m-91 22h69m-69 22h91m-91 22h47" stroke="#c9d7f1" stroke-width="7" stroke-linecap="round"/></g><g transform="rotate(32 242 130)"><rect x="230" y="37" width="25" height="157" rx="5" fill="#ffc056"/><path d="M230 57h25" stroke="#ec7756" stroke-width="9"/><path d="M230 192h25l-13 30z" fill="#ffe4af"/><path d="M237 210h10l-5 12z" fill="#122647"/></g><path d="M42 24l5 17 17 5-17 4-5 18-5-18-17-4 17-5zM286 161l5 17 17 5-17 4-5 18-5-18-17-4 17-5z" fill="#ffda75"/></svg>`
+let s
+// Extend an active 60-minute attempt once. Preserve submitted results.
+try {
+  s = JSON.parse(localStorage.getItem(key))
+  if (s && !s.done && !s.minutes && s.end > Date.now()) {
+    s.end += (MINUTES - 60) * 60000
+    s.minutes = MINUTES
+    save()
+  }
+} catch {}
+
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+
+function begin(){s={minutes:MINUTES,a:{},flags:{},n:1,end:Date.now()+MINUTES * 60000,done:false};
+  save();
+  draw();scrollTo(0,0)}
+const norm=x=>x.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,?!]/g,'').replace(/\s+/g,' ').trim()
+
+// Decode the rows for pronunciation, multiple choice, gap filling and writing.
+function q(n){let a=rows[n-1].slice(),writing=n>40
+if(writing)return {p:a[0],ans:a[1],why:a[2],accept:[a[1],...a.slice(3)]}
+let why=a.pop(),ans=a.pop(),p=n<=5?'Choose the word whose underlined part is pronounced differently.':n<=8?'Choose the word with a different stress pattern.':n>=37?'Choose the sentence for gap ('+n+').':n>=23&&n<=28?'Choose the best word for gap ('+n+').':a.shift()
+return {p,ans,why,opts:n>=37?bank:a}}
+
+function correct(n){let r=q(n),v=s.a[n]||'';return n<=40?v===r.ans:r.accept.map(norm).includes(norm(v))}
+const nums=Array.from({length:50},(_,i)=>i+1),answered=n=>!!s.a[n]?.trim(),count=()=>nums.filter(answered).length
+
+function tick(){if(!s)return;if(s.done){$('clock').textContent='Đã nộp';return}let t=Math.ceil((s.end-Date.now())/1000);if(t<=0){finish(true);return}$('clock').textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');$('clock').style.color=t<=300?'#aa311a':''}
+
+function jump(n){s.n=n;
+  save();
+  draw();$('paper').scrollIntoView()}
+
+function finish(auto){if(s.done)return;$('modal').close();s.done=true;window.PracticeHub?.save('english',String(s.end),nums.filter(correct).length,nums.length);s.auto=auto;s.n=nums.find(i=>!correct(i))||1;
+  save();
+  draw();scrollTo(0,0)}
+
+function ask(retry){$('title').textContent=retry?'Làm lại từ đầu?':'Nộp bài ngay?';$('message').textContent=retry?'Kết quả lần này sẽ được thay bằng một lượt thi mới.':'Bạn đã làm '+count()+'/50 câu. Còn '+(50-count())+' câu trống và '+nums.filter(i=>s.flags[i]).length+' câu đánh dấu. Sau khi nộp, bạn chỉ có thể xem lại.';$('confirmBtn').textContent=retry?'Làm lại':'Nộp bài';$('confirmBtn').onclick=()=>{$('modal').close();retry?begin():finish(false)};$('modal').showModal()}
+
+function summary(){let total=nums.filter(correct).length
+return art+`<div><strong>${s.auto?'HẾT GIỜ · TỰ ĐỘNG NỘP':'KẾT QUẢ THI THỬ'}</strong><h1>${(total/5).toFixed(1).replace('.',',')} / 10 điểm</h1><p>Đúng ${total}　·　Sai ${count()-total}　·　Bỏ trống ${50-count()}</p><button class=go onclick="ask(true)">Làm lại đề ↻</button></div>`}
+
+function map(){let d=s.done
+$('map').innerHTML=`<div class=row><b>${d?'Kết quả từng phần':'Tiến độ'}</b><b>${d?nums.filter(correct).length:count()}/50</b></div><progress max=50 value=${d?nums.filter(correct).length:count()}></progress>`+(d?groups.map((g,j)=>{let l=nums.filter(i=>group(i)==j);return '<div class="row tiny">'+g+'<b>'+l.filter(correct).length+'/'+l.length+'</b></div>'}).join(''):'')+`<div class=grid>${nums.map(i=>`<button aria-label="Câu ${i}" class="${i===s.n?'current ':''}${s.flags[i]?'flag ':''}${d?correct(i)?'ok':answered(i)?'bad':'':answered(i)?'filled':''}" onclick="jump(${i})">${i}</button>`).join('')}</div><small>${d?'Xanh lá · đúng　 Đỏ · sai':'Xanh · đã làm　 Cam · đánh dấu'}<br>Trắng · bỏ trống</small>`+(d?'<p class=tiny>Điểm viết chấm theo câu mẫu và một số biến thể. Hãy đối chiếu nếu bạn dùng cách diễn đạt khác.</p>':'<button class="full" onclick="blank()">Tới câu chưa làm</button>')}
+
+function blank(){let n=nums.find(i=>!answered(i));if(n)jump(n);else ask(false)}
+
+function choose(v){if(s.done)return;
+  s.a[s.n]=v;
+  save();
+  map();document.querySelectorAll('.opt').forEach((el,i)=>{el.classList.toggle('sel',letters[i]===v);el.setAttribute('aria-pressed',letters[i]===v)})}
+
+function flag(){s.flags[s.n]=!s.flags[s.n];
+  save();
+  draw()}
+
+function wrong(){let n=nums.find(i=>i>s.n&&!correct(i))||nums.find(i=>!correct(i));if(n)jump(n)}
+const fmt=t=>t.replace(/\*([^*]+)\*/g,'<u>$1</u>')
+
+function draw(){
+let n=s.n,d=s.done,r=q(n),v=s.a[n]||'',t=texts.find(([a,b])=>n>=a&&n<=b),k=group(n)
+$('hero').hidden=!d;if(d)$('hero').innerHTML=summary()
+$('submit').hidden=d
+$('bodybox').innerHTML=`<div class=layout><article id=paper><div class=row id=topline><span class=tag>${groups[k]} · ${n}/50</span><button id=jump onclick="$('map').scrollIntoView()">50 câu</button>${d?'':`<button class="${s.flags[n]?'mark':''}" onclick="flag()">⚑ ${s.flags[n]?'Bỏ dấu':'Đánh dấu'}</button>`}</div>
+${t?`<section><h3>${t[2]}</h3>${t[3].split('\n').map(x=>'<p>'+x.replace('('+n+') ___','<mark>('+n+') ___</mark>')+'</p>').join('')}</section>`:''}
+${n>=41?'<p class="instruction" lang="en">'+(n<=45?'Rewrite the sentence using the word given. Keep the same meaning.':'Rearrange the words to make a complete sentence.')+'</p>':n>=17&&n<=20?`<p class="instruction ${n<=18?'similar':'opposite'}" lang="en">Choose the word <strong>${n<=18?'≈ CLOSEST':'↔ OPPOSITE'}</strong> in meaning to the underlined word.</p>`:''}
+<h2 lang=en>${fmt(r.p)}</h2>
+${r.opts?r.opts.map((o,j)=>`<button lang=en class="opt ${d?letters[j]===r.ans?'ok':v===letters[j]?'bad':'':v===letters[j]?'sel':''}" aria-pressed="${v===letters[j]}" ${d?'style="opacity:1" disabled':''} onclick="choose('${letters[j]}')"><b>${letters[j]}</b><span>${fmt(o)}${d&&v===letters[j]?' · Bạn chọn':''}</span></button>`).join(''):`<textarea id=writing aria-label="Câu trả lời" placeholder="Viết cả câu tiếng Anh…" spellcheck=false ${d?'readonly':''} oninput="choose(this.value)"></textarea>`}
+${d?`<div class="exp ${correct(n)?'ok':'bad'}"><b>${correct(n)?'Đúng':!answered(n)?'Bỏ trống':n>40?'Chưa khớp câu mẫu':'Chưa đúng'} · ${r.ans}</b><br>${r.why}</div>`:''}
+<footer><button ${n===1?'disabled':''} onclick="jump(${n-1})">← Trước</button>${d&&nums.some(i=>!correct(i))?'<button onclick="wrong()">Câu sai tiếp</button>':''}${n<50?`<button class=primary onclick="jump(${n+1})">Tiếp →</button>`:d?'<button onclick="scrollTo(0,0)">Điểm</button>':'<button class=primary onclick="ask(false)">Nộp bài</button>'}</footer></article><aside id=map></aside></div>`
+if(n>40)$('writing').value=v;
+  map();
+  tick()}
+if(s)draw();else{
+$('clock').textContent=MINUTES+':00'
+$('hero').innerHTML=art+`<div><strong>TIẾNG ANH 6　 /　HỌC KÌ I</strong><h1>Thi thử cuối kì I</h1><p>50 câu　 ·　${MINUTES} phút　 ·　10 điểm</p><button class=go onclick="begin()">Bắt đầu làm bài　→</button></div>`
+$('bodybox').innerHTML=`<article><h2>Cấu trúc đề thi</h2>${['Phát âm và trọng âm','Từ vựng và ngữ pháp','Đọc hiểu và sắp xếp câu','Viết lại và sắp xếp từ'].map((x,j)=>'<div class=row style="padding:14px 0;border-top:1px solid #e4e9f2"><span class=tag>'+['01–08','09–20','21–40','41–50'][j]+'</span><b style="flex:1">'+x+'</b><small>'+['1,6','2,4','4,0','2,0'][j]+' điểm</small></div>').join('')}<p class=tiny>Chọn A–D cho 40 câu đầu và viết đầy đủ 10 câu cuối. Mỗi câu đúng được 0,2 điểm. Phần viết bỏ qua chữ hoa và dấu câu cuối câu.</p><small>Đồng hồ chạy liên tục khi bạn đổi tab. Hết giờ bài sẽ tự nộp. Xem điểm và lời giải tiếng Việt sau khi nộp.</small></article>`}
+setInterval(tick,500)
+
+</script>
+</body></html>

@@ -1,0 +1,1223 @@
+<!doctype html><html lang=vi><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>LA 6 · Thi thử cuối kì I</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f6fa;color:#172943;font:16px/1.55 Arial,sans-serif}
+header{background:white;border-bottom:1px solid #dae1eb;position:sticky;top:0;z-index:3}
+nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+nav,main{width:min(1140px,93%);margin:auto}
+nav{height:72px}
+nav b{font-size:20px;letter-spacing:-.6px}
+i{font-style:normal;background:#214cc2;color:white;padding:6px 10px;border-radius:10px}
+#clock{font:bold 20px monospace;background:#eff3fc;padding:10px 16px;border-radius:12px}
+.tiny,small{font-size:14px;color:#546781}
+main{padding:28px 0}
+#hero{background:#152c55;color:white;position:relative;overflow:hidden;padding:36px 5%;border-radius:24px;margin-bottom:24px}
+h1,h2,p{margin:0 0 14px}
+h1{font-size:clamp(28px,4vw,46px);letter-spacing:-1.4px;line-height:1.18;margin-top:14px}
+#hero p{color:#dfebff}
+#hero svg{position:absolute;right:3%;top:4%;width:34%;height:94%}
+#hero div{position:relative}
+strong{color:#8ae7cc;font-size:13px;letter-spacing:2px}
+button{font:inherit;font-size:15px;font-weight:bold;color:inherit;background:white;border:1px solid #d5deeb;border-radius:12px;padding:11px 16px;cursor:pointer}
+button:hover:not(:disabled){border-color:#2555d3;box-shadow:0 2px 8px #173b7d13}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#244fc0;color:white;border-color:transparent}
+.go{background:#91edd0;color:#102f41;border:0;padding:14px 24px;margin-top:8px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 316px;gap:22px;align-items:start}
+article,aside,dialog{background:white;border:1px solid #dde4ef;border-radius:20px;padding:26px;box-shadow:0 4px 14px #17365205}
+aside{padding:21px}
+h2{font-size:21px;line-height:1.45}
+h3{margin:0 0 10px;font-size:17px}
+.tag{color:#204fb9;background:#edf3ff;font-size:14px;font-weight:bold;padding:6px 11px;border-radius:9px}
+.opt{display:flex;align-items:center;gap:15px;width:100%;margin:10px 0;text-align:left;font-size:17px;font-weight:400;padding:13px}
+.opt b{background:#f0f3f8;border-radius:9px;padding:4px 10px;font-size:15px}
+.sel,.filled{background:#eaf1ff;border-color:#6f94ee;color:#1746ae}
+.sel b{background:#2453c7;color:white}
+.ok{background:#dcfaef;border-color:#72c9ac;color:#086149}
+.bad{background:#fff0ec;border-color:#eaa28f;color:#9c3523}
+.mark{background:#fff5cc;color:#865804;border-color:#ecbc43}
+u{font-weight:bold;text-decoration-thickness:2px;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:14px 0}
+.grid button{padding:7px 0;border-radius:8px;font-size:14px;position:relative}
+.current{outline:2px solid #224db8;outline-offset:1px}
+.flag:after{content:'';width:8px;height:8px;position:absolute;right:1px;top:1px;border-radius:50%;background:#f1a616}
+footer{border-top:1px solid #e4e9f2;margin-top:24px;padding-top:18px}
+progress{accent-color:#2353c5;width:100%;height:12px;margin-top:10px}
+section{background:#f5f7fc;border-radius:14px;padding:18px;margin:16px 0;line-height:1.65}
+section p:last-child{margin:0}
+mark{background:#ffea98;padding:3px}
+.exp{margin-top:16px;padding:16px;border-radius:12px;overflow-wrap:anywhere}
+textarea{width:100%;font:inherit;padding:14px;border:1px solid #94abcb;border-radius:12px;min-height:115px}
+dialog{max-width:min(92vw,440px);color:inherit}
+dialog::backdrop{background:#10234580}
+.full{width:100%;margin-top:12px}
+#jump{display:none}
+#topline{margin-bottom:18px}
+#map{scroll-margin-top:85px}
+#paper{scroll-margin-top:85px}
+
+@media(max-width:810px){.layout{grid-template-columns:100%}
+#hero svg{display:none}
+#jump{display:block}
+nav{height:60px}
+nav b{font-size:17px}
+nav small{display:none}
+article,aside{padding:16px}
+#hero{padding:24px 18px}
+main{padding:14px 0}
+button{padding:10px;font-size:14px}
+h2{font-size:18px}
+.grid{grid-template-columns:repeat(5,1fr)}
+#clock{font-size:17px;padding:9px}
+section{padding:13px}
+.opt{font-size:16px}
+#topline{flex-wrap:wrap}
+}
+
+
+.source{display:block;text-align:center;margin:24px;color:#274fb9;font-weight:600}
+
+/* Keep the question and task instructions legible on small screens. */
+#paper h2 {font-size:clamp(1.375rem,2.3vw,1.75rem);line-height:1.4;margin:20px 0;font-weight:700}
+#paper .instruction {font-size:clamp(1.25rem,2vw,1.5rem);font-weight:700;line-height:1.55;padding:14px 16px;background:#eef3ff;border-radius:12px}
+#paper .similar {--accent:#075e54;background:#e4f8f3}
+#paper .opposite {--accent:#9b3414;background:#fff0e5}
+#paper .instruction strong {display:inline-block;font-size:1.05em;letter-spacing:.02em;padding:0 .36em;border-radius:6px;background:var(--accent);color:white;white-space:nowrap}
+#paper .similar + h2 u {color:#075e54}
+#paper .opposite + h2 u {color:#9b3414}
+#paper section,#paper textarea {font-size:1.125rem}
+#paper h3 {font-size:1.3rem}
+#paper .opt {font-size:clamp(1.125rem,1.7vw,1.25rem)}
+#paper .opt b {font-size:1.05rem}
+#paper .exp {font-size:1.125rem}
+#hero{background:#292152}body{background:#f4f3fb}i,.primary{background:#563fac}
+.tag,.filled,.sel,.sel b{color:#134ca8;background:#e6efff}
+.grid{grid-template-columns:repeat(4,1fr)}
+#paper h2.long{font-size:clamp(19px,2vw,23px);line-height:1.55}
+.topic{padding:16px 0;border-top:1px solid #dbe3eb}.topic b{flex:1}
+#paper textarea{min-height:220px;line-height:1.65}
+.partial{background:#f3e8ff;color:#602696}
+label,details{display:block;background:white;padding:12px;border-radius:10px;margin-bottom:10px}
+input{width:20px;height:20px;accent-color:#563fac;vertical-align:middle;margin-right:10px}
+summary,label{cursor:pointer}summary{color:#155945;font-weight:bold}
+details p{margin-top:8px}footer,.row{flex-wrap:wrap}
+@media(min-width:811px){#hero div{max-width:64%}}
+@media(max-width:500px){.topic small{display:none}}
+
+.grid{grid-template-columns:repeat(6,1fr);gap:6px}
+.grid button{padding:5px 0;font-size:14px}
+.directions{font-size:20px;background:#f0edff;color:#493789;font-weight:bold;padding:12px 16px;border-radius:12px}
+.bank{display:flex;flex-wrap:wrap;gap:12px;padding:12px;color:#3b306a}
+#paper textarea.short{min-height:68px;height:68px}
+#paper textarea.essay{min-height:340px}
+#words{font-weight:bold;color:#493789;float:right}
+.passage{background:#fcf9f1;border:1px solid #e9dfca}
+.passage div{max-height:35vh;overflow:auto;line-height:1.7;font-size:18px;padding:10px}
+.passage b{color:#5135ad}
+.passage summary{font-size:19px;color:#433579}
+@media(min-width:1100px){.layout:has(.passage){grid-template-columns:minmax(0,1fr) 255px}
+#paper:has(.passage){padding-left:calc(47% + 34px);position:relative;min-height:670px}
+.passage{position:absolute;left:16px;top:22px;width:47%}
+.passage div{max-height:560px}
+#paper:has(.passage) h2{font-size:22px}
+#paper:has(.passage) .opt{font-size:18px}}
+</style><style>
+[data-theme=dark]{color-scheme:dark}
+.study-link{color:#2753ac;font-weight:750}.study-nav{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px}.study-nav button{margin-left:auto}
+[data-theme=dark] .study-link{color:#9dc4ff}[data-theme=dark] body{background:#101a29;color:#eaf0fa}
+[data-theme=dark] .english header,[data-theme=dark] .english article,[data-theme=dark] .english aside,[data-theme=dark] .english dialog,[data-theme=dark] .english button:not(.primary):not(.go){background:#182739;color:#eaf0fa;border-color:#4d637e}
+[data-theme=dark] .english section,[data-theme=dark] .english textarea,[data-theme=dark] .english #clock,[data-theme=dark] .english .opt b,[data-theme=dark] .english .tag,[data-theme=dark] .english #paper .instruction{background:#223750;color:#edf4ff;border-color:#607b98}
+[data-theme=dark] .english .source,[data-theme=dark] .english small,[data-theme=dark] .english .tiny{color:#b9cbe4}
+[data-theme=dark] .english .opt.sel,[data-theme=dark] .english .grid .filled{outline:2px solid #91b8ff}
+[data-theme=dark] .english button.ok,[data-theme=dark] .english .exp.ok{background:#153f34;color:#c9ffe8;border-color:#6ecbae}
+[data-theme=dark] .english button.bad,[data-theme=dark] .english .exp.bad{background:#542925;color:#ffe3db;border-color:#fa9c8f}
+[data-theme=dark] .english #paper .similar+h2 u,[data-theme=dark] .english #paper .opposite+h2 u{color:#b0d8ff}
+[data-theme=dark] .gdcd{--bg:#101a29;--paper:#182739;--ink:#eaf0fa;--muted:#b9cbe4;--accent:#8ddedb;--border:#61778b;background:var(--bg);color:var(--ink)}
+[data-theme=dark] .gdcd .bar,[data-theme=dark] .gdcd button:not(.primary){background:var(--paper)}
+[data-theme=dark] .gdcd .primary{color:#0b2930}
+[data-theme=dark] .gdcd .choice:has(:checked){background:#254657}
+[data-theme=dark] .gdcd .review{background:#153f34;color:#c9ffe8}
+[data-theme=dark] .gdcd .review.miss{background:#473322;color:#ffe6ba}
+[data-theme=dark] .gdcd .urgent{color:#ffad9d}
+
+</style><script>
+/* SPDX-License-Identifier: MIT */
+window.PracticeHub=(()=>{
+ const themeKey='engleis.hub.theme.v1', historyKey='engleis.hub.scores.v1';
+ const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ const get=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+ const set=(key,value)=>{try{localStorage.setItem(key,value);return true;}catch{return false;}};
+ function theme(value){document.documentElement.dataset.theme=value;document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(value==='dark'));});}
+ theme(get(themeKey)||sys());
+ document.addEventListener('DOMContentLoaded',()=>{theme(get(themeKey)||sys());document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';set(themeKey,next);theme(next);}));});
+ function history(){try{const rows=JSON.parse(get(historyKey)||'[]');return Array.isArray(rows)?rows.filter(x=>x&&(x.subject==='english'||x.subject==='gdcd'||x.subject==='la')&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total&&Number.isFinite(x.date)):[];}catch{return [];}}
+ function save(subject,id,correct,total,date=Date.now()){
+  const rows=history();if(rows.some(x=>x.subject===subject&&x.id===id))return true;
+  return set(historyKey,JSON.stringify([{subject,id,correct,total,date},...rows].slice(0,100)));
+ }
+ return {history,save};
+})();
+
+</script><body class="english">
+<header><nav><b><i>✓</i>　LA 6</b><small>LANGUAGE ARTS　 /　HỌC KÌ I</small><span id=clock>90:00</span><button id=submit hidden onclick="ask(false)" class=primary>Nộp bài</button></nav></header>
+<main><div class="study-nav"><a class="study-link" href="./index.html">← Chọn môn</a><button type="button" data-theme-toggle aria-pressed="false">Chế độ tối</button></div><div id=hero></div><div id=bodybox></div></main>
+<dialog id=modal><h2 id=title></h2><p id=message></p><div class=row><button onclick="modal.close()">Quay lại</button><button id=confirmBtn class=primary></button></div></dialog>
+<script>
+const rows=[
+  {
+    "p": "splinters",
+    "ans": "F",
+    "why": "Mảnh gỗ nhỏ, sắc, có thể đâm vào tay.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "foreman",
+    "ans": "C",
+    "why": "Người giám sát một nhóm công nhân.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "anthology",
+    "ans": "A",
+    "why": "Tuyển tập nhiều tác phẩm trong một cuốn sách.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "attribute",
+    "ans": "H",
+    "why": "Ở đây là danh từ chỉ một đặc điểm hay phẩm chất.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "artillery",
+    "ans": "D",
+    "why": "Pháo binh hoặc các loại súng hạng nặng.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "circuit",
+    "ans": "G",
+    "why": "Một lộ trình được lặp lại.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "durable",
+    "ans": "B",
+    "why": "Bền, có thể sử dụng lâu dài.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "hesitantly",
+    "ans": "E",
+    "why": "Một cách ngập ngừng vì chưa chắc chắn.",
+    "opts": [
+      "A collection of poems, stories or essays in one book.",
+      "Strong and able to last for a long time.",
+      "A person in charge of a group of workers.",
+      "Large, powerful weapons such as heavy guns.",
+      "In a nervous or unsure way.",
+      "Small, sharp pieces of wood.",
+      "A route or journey that is repeated.",
+      "A quality or characteristic of someone or something."
+    ],
+    "inst": "Match the word with its definition. Use each letter once."
+  },
+  {
+    "p": "The ends of his old shoelaces were worn and ___.",
+    "ans": "frayed",
+    "why": "Dây giày bị sờn ở hai đầu.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "The school decided to ___ the meeting until next week.",
+    "ans": "defer",
+    "why": "Until next week cho biết cuộc họp bị hoãn.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "The elephant was a ___ animal that weighed several tonnes.",
+    "ans": "massive",
+    "why": "Vài tấn cho thấy con vật rất lớn.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "The journalist promised to ___ the truth about what had happened.",
+    "ans": "reveal",
+    "why": "Reveal the truth là tiết lộ sự thật.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "The tomatoes ___ during the warm summer months and were ready to eat.",
+    "ans": "ripened",
+    "why": "Cà chua đã chín và có thể ăn.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "She ___ disagreed with the decision and expressed her anger strongly.",
+    "ans": "vehemently",
+    "why": "Trạng từ chỉ mức độ phản đối mạnh mẽ.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "I wanted to ___ every bite of the delicious meal.",
+    "ans": "savor",
+    "why": "Savor every bite là thưởng thức từng miếng ăn.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "The climbers will ___ to reach the top of the mountain tomorrow.",
+    "ans": "attempt",
+    "why": "Will + động từ nguyên thể. Attempt to là cố gắng làm gì.",
+    "opts": null,
+    "inst": "Complete the sentence. Use each word once.",
+    "bank": [
+      "massive",
+      "attempt",
+      "defer",
+      "ripened",
+      "savor",
+      "frayed",
+      "vehemently",
+      "reveal"
+    ]
+  },
+  {
+    "p": "Everyone became quiet and serious when they heard the ___ news.",
+    "ans": "D",
+    "why": "Không khí trầm lắng, nghiêm túc cho thấy tin buồn.",
+    "opts": [
+      "durable",
+      "oblong",
+      "raw",
+      "somber"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The police used a machine to ___ metal hidden inside bags.",
+    "ans": "B",
+    "why": "Detect là phát hiện thứ bị giấu.",
+    "opts": [
+      "acquire",
+      "detect",
+      "influence",
+      "defer"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The artist painted on a ___ piece of wood that had not been treated or processed.",
+    "ans": "A",
+    "why": "Raw là chưa qua xử lý.",
+    "opts": [
+      "raw",
+      "taut",
+      "frayed",
+      "massive"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "Waving to welcome a new student is a friendly ___.",
+    "ans": "A",
+    "why": "Vẫy tay là một cử chỉ.",
+    "opts": [
+      "gesture",
+      "circuit",
+      "attribute",
+      "anthology"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The author published twenty novels and hundreds of poems. She was a ___ writer.",
+    "ans": "C",
+    "why": "Prolific chỉ tác giả sáng tác rất nhiều.",
+    "opts": [
+      "somber",
+      "oblong",
+      "prolific",
+      "durable"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The two paths start together but then ___, taking different routes.",
+    "ans": "D",
+    "why": "Hai đường rẽ ra các hướng khác nhau.",
+    "opts": [
+      "defer",
+      "reveal",
+      "attempt",
+      "diverge"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The rope was pulled very tight. It was ___.",
+    "ans": "B",
+    "why": "Taut là căng, được kéo chặt.",
+    "opts": [
+      "massive",
+      "taut",
+      "frayed",
+      "oblong"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The familiar smell of fresh bread can ___ memories of childhood.",
+    "ans": "C",
+    "why": "Evoke memories là gợi lại ký ức.",
+    "opts": [
+      "subvert",
+      "acquire",
+      "evoke",
+      "detect"
+    ],
+    "inst": "Choose the correct answer."
+  },
+  {
+    "p": "The swimmer <u>plunged</u> into the cold water.",
+    "ans": "C",
+    "why": "Plunged diễn tả lao nhanh xuống nước.",
+    "opts": [
+      "moved slowly",
+      "stood still",
+      "moved suddenly and deeply"
+    ],
+    "inst": "Choose the best meaning of the underlined word."
+  },
+  {
+    "p": "The bowl was made of <u>crystal</u>.",
+    "ans": "A",
+    "why": "Crystal ở đây là pha lê.",
+    "opts": [
+      "a clear, hard material",
+      "a soft metal",
+      "a type of cloth"
+    ],
+    "inst": "Choose the best meaning of the underlined word."
+  },
+  {
+    "p": "The building is <u>considered</u> a great work of art.",
+    "ans": "A",
+    "why": "Is considered nghĩa là được coi là.",
+    "opts": [
+      "thought of as",
+      "repaired",
+      "hidden"
+    ],
+    "inst": "Choose the best meaning of the underlined word."
+  },
+  {
+    "p": "She cut an <u>oblong</u> piece of paper.",
+    "ans": "B",
+    "why": "Oblong là hình thuôn dài.",
+    "opts": [
+      "equal in length and width",
+      "longer than it is wide",
+      "round"
+    ],
+    "inst": "Choose the best meaning of the underlined word."
+  },
+  {
+    "p": "I <u>figured</u> that the shop was closed because the lights were off.",
+    "ans": "C",
+    "why": "Figured diễn tả một suy đoán dựa vào đèn tắt.",
+    "opts": [
+      "proved",
+      "forgot",
+      "thought or believed"
+    ],
+    "inst": "Choose the best meaning of the underlined word."
+  },
+  {
+    "p": "After years of practice, the team finally ___ its goal of winning the cup.",
+    "ans": "achieved",
+    "why": "Đội đã đạt mục tiêu sau nhiều năm. Dùng quá khứ đơn.",
+    "opts": null,
+    "inst": "Use each word once. Change the verb tense where necessary.",
+    "bank": [
+      "acquire",
+      "subvert",
+      "influence",
+      "achieve",
+      "durable"
+    ]
+  },
+  {
+    "p": "Children can ___ new skills by watching and practising.",
+    "ans": "acquire",
+    "why": "Can + động từ nguyên thể. Acquire là tiếp thu kỹ năng.",
+    "opts": null,
+    "inst": "Use each word once. Change the verb tense where necessary.",
+    "bank": [
+      "acquire",
+      "subvert",
+      "influence",
+      "achieve",
+      "durable"
+    ]
+  },
+  {
+    "p": "Good outdoor shoes need to be ___ so they last a long time.",
+    "ans": "durable",
+    "why": "Đôi giày cần bền để dùng lâu.",
+    "opts": null,
+    "inst": "Use each word once. Change the verb tense where necessary.",
+    "bank": [
+      "acquire",
+      "subvert",
+      "influence",
+      "achieve",
+      "durable"
+    ]
+  },
+  {
+    "p": "The surprise ending was written to ___, or overturn, readers’ expectations.",
+    "ans": "subvert",
+    "why": "Overturn gợi nghĩa đảo ngược kỳ vọng.",
+    "opts": null,
+    "inst": "Use each word once. Change the verb tense where necessary.",
+    "bank": [
+      "acquire",
+      "subvert",
+      "influence",
+      "achieve",
+      "durable"
+    ]
+  },
+  {
+    "p": "Friends can ___ what we think by sharing their opinions.",
+    "ans": "influence",
+    "why": "Influence là tác động đến suy nghĩ của người khác.",
+    "opts": null,
+    "inst": "Use each word once. Change the verb tense where necessary.",
+    "bank": [
+      "acquire",
+      "subvert",
+      "influence",
+      "achieve",
+      "durable"
+    ]
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "C",
+    "why": "Hai chữ c và hai chữ m.",
+    "opts": [
+      "accomodate",
+      "acommodate",
+      "accommodate"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "A",
+    "why": "Nhớ phần giữa là par.",
+    "opts": [
+      "separate",
+      "separete",
+      "seperate"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "B",
+    "why": "Hai chữ r và hai chữ s.",
+    "opts": [
+      "embarass",
+      "embarrass",
+      "embarras"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "C",
+    "why": "Giữ chữ r sau b trong February.",
+    "opts": [
+      "Februrary",
+      "Febuary",
+      "February"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "C",
+    "why": "Nhớ thứ tự r-h-y-t-h-m.",
+    "opts": [
+      "rhythym",
+      "rythm",
+      "rhythm"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "B",
+    "why": "Sau hyg là i-e-n-e.",
+    "opts": [
+      "hygeine",
+      "hygiene",
+      "hygene"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "A",
+    "why": "Thứ tự là mis + chiev + ous.",
+    "opts": [
+      "mischievous",
+      "mischeivous",
+      "mischievious"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Choose the correctly spelt word.",
+    "ans": "C",
+    "why": "Giữ nguyên govern trước ment.",
+    "opts": [
+      "governmant",
+      "govenment",
+      "government"
+    ],
+    "inst": ""
+  },
+  {
+    "p": "The teacher asked ___ to open our books.",
+    "ans": "B",
+    "why": "Sau asked cần tân ngữ us.",
+    "opts": [
+      "we",
+      "us",
+      "ours"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "This jacket belongs to me. It is ___.",
+    "ans": "C",
+    "why": "Mine thay cho my jacket.",
+    "opts": [
+      "me",
+      "I",
+      "mine"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "Sarah and I enjoy basketball. ___ play every weekend.",
+    "ans": "C",
+    "why": "Sarah and I là chủ ngữ số nhiều ngôi thứ nhất.",
+    "opts": [
+      "Us",
+      "Ours",
+      "We"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "Those bicycles belong to Tom and Anna. They are ___.",
+    "ans": "A",
+    "why": "Theirs thay cho their bicycles.",
+    "opts": [
+      "theirs",
+      "they",
+      "them"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "My brother is hungry. Please give ___ some food.",
+    "ans": "B",
+    "why": "Give cần tân ngữ him.",
+    "opts": [
+      "he",
+      "him",
+      "his"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "That pencil belongs to Sarah. It is ___.",
+    "ans": "A",
+    "why": "Hers thay cho her pencil.",
+    "opts": [
+      "hers",
+      "her",
+      "she"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "My aunt bought a present for ___.",
+    "ans": "C",
+    "why": "Sau giới từ for dùng me.",
+    "opts": [
+      "I",
+      "mine",
+      "me"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "My brother and I own this computer. It is ___.",
+    "ans": "B",
+    "why": "Ours diễn tả máy tính thuộc về chúng tôi.",
+    "opts": [
+      "us",
+      "ours",
+      "we"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "David forgot <u>his</u> homework.",
+    "ans": "David",
+    "why": "His chỉ người sở hữu bài tập là David.",
+    "opts": null,
+    "inst": "Write the antecedent of the underlined pronoun."
+  },
+  {
+    "p": "The birds returned to <u>their</u> nests.",
+    "ans": "The birds",
+    "why": "Their chỉ nhóm chim quay về tổ.",
+    "opts": null,
+    "inst": "Write the antecedent of the underlined pronoun.",
+    "accept": [
+      "birds"
+    ]
+  },
+  {
+    "p": "The players collected ___ own uniforms.",
+    "ans": "A",
+    "why": "Players là số nhiều nên dùng their.",
+    "opts": [
+      "their",
+      "its"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "My sister and I finished ___ own homework.",
+    "ans": "A",
+    "why": "My sister and I tương ứng với we và our.",
+    "opts": [
+      "our",
+      "their"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "The dog carried its toy and put ___ on the floor.",
+    "ans": "B",
+    "why": "It thay cho toy số ít.",
+    "opts": [
+      "them",
+      "it"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "I checked my answers before ___ handed in my own paper.",
+    "ans": "B",
+    "why": "Người nộp bài vẫn là I, phù hợp với my own paper.",
+    "opts": [
+      "he",
+      "I"
+    ],
+    "inst": "Choose the correct pronoun."
+  },
+  {
+    "p": "Which sentence clearly identifies who was tired?",
+    "ans": "A",
+    "why": "Lucy was tired nêu rõ Lucy là người mệt.",
+    "opts": [
+      "Lucy was tired when she met Anna.",
+      "Lucy met Anna when she was tired."
+    ],
+    "inst": ""
+  },
+  {
+    "p": "Which sentence clearly identifies who won?",
+    "ans": "B",
+    "why": "Lặp lại Ben để xác định người thắng. He có thể chỉ Jack hoặc Ben.",
+    "opts": [
+      "Jack told Ben that he had won.",
+      "Jack told Ben that Ben had won."
+    ],
+    "inst": ""
+  },
+  {
+    "p": "The children taught <u>themselves</u> how to play the game.",
+    "ans": "A",
+    "why": "Trẻ em tự dạy chính mình. Themselves là tân ngữ của taught.",
+    "opts": [
+      "Reflexive",
+      "Intensive"
+    ],
+    "inst": "Identify the underlined pronoun."
+  },
+  {
+    "p": "The headteacher <u>herself</u> welcomed the new students.",
+    "ans": "B",
+    "why": "Herself nhấn mạnh chính hiệu trưởng ra chào.",
+    "opts": [
+      "Reflexive",
+      "Intensive"
+    ],
+    "inst": "Identify the underlined pronoun."
+  },
+  {
+    "p": "I <u>myself</u> checked every answer.",
+    "ans": "B",
+    "why": "Myself nhấn mạnh chính tôi đã kiểm tra.",
+    "opts": [
+      "Reflexive",
+      "Intensive"
+    ],
+    "inst": "Identify the underlined pronoun."
+  },
+  {
+    "p": "The cat cleaned <u>itself</u>.",
+    "ans": "A",
+    "why": "Con mèo tự làm sạch mình. Itself là tân ngữ của cleaned.",
+    "opts": [
+      "Reflexive",
+      "Intensive"
+    ],
+    "inst": "Identify the underlined pronoun."
+  },
+  {
+    "p": "Emma looked at ___ in the mirror.",
+    "ans": "herself",
+    "why": "Emma nhìn chính mình trong gương.",
+    "opts": null,
+    "inst": "Complete with a reflexive or intensive pronoun."
+  },
+  {
+    "p": "The players ___ organised the competition.",
+    "ans": "themselves",
+    "why": "The players là số nhiều. Themselves nhấn mạnh chính các cầu thủ tổ chức.",
+    "opts": null,
+    "inst": "Complete with a reflexive or intensive pronoun."
+  },
+  {
+    "p": "According to paragraph 2, why are different varieties of the same crop valuable?",
+    "ans": "D",
+    "why": "Đoạn 2 đối chiếu khả năng chịu hạn và kháng bệnh.",
+    "opts": [
+      "They always produce more food.",
+      "They are easier to transport.",
+      "They all grow at the same speed.",
+      "They can survive different conditions."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "According to paragraph 3, what is a risk of growing only a few crop varieties?",
+    "ans": "A",
+    "why": "Đoạn 3 cảnh báo một bệnh mới có thể làm hỏng phần lớn mùa màng.",
+    "opts": [
+      "One disease could damage many crops.",
+      "Crops could become easier to grow.",
+      "Seed banks would not be needed.",
+      "Older varieties could become common."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "What does the word “facilities” most nearly mean as used in paragraph 4?",
+    "ans": "D",
+    "why": "Đoạn 4 nói đến những cơ sở có chức năng lưu hạt giống.",
+    "opts": [
+      "Difficulties to overcome.",
+      "Tools for collecting information.",
+      "Groups of people working together.",
+      "Places for a particular purpose."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "What text structure is mainly used in paragraph 4?",
+    "ans": "C",
+    "why": "Đoạn 4 nêu nguy cơ mất kho hạt rồi đưa ra giải pháp lưu bản dự phòng.",
+    "opts": [
+      "Chronological order.",
+      "Description of a place.",
+      "Problem and solution.",
+      "Compare and contrast."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "According to paragraph 5, why are the seeds dried and sealed before storage?",
+    "ans": "B",
+    "why": "Đoạn 5 giải thích độ ẩm thấp giúp hạt giữ khả năng nảy mầm lâu hơn.",
+    "opts": [
+      "To help them grow faster.",
+      "To keep them dry so they last longer.",
+      "To make the packets easier to open.",
+      "To change their colour and shape."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "Why does the author compare the Seed Vault to a bank in paragraph 7?",
+    "ans": "B",
+    "why": "Đoạn 7 so sánh cách lưu giữ và quyền lấy lại tài sản đã gửi.",
+    "opts": [
+      "To explain how banks lend money.",
+      "To explain seed storage and ownership.",
+      "To explain how the vault earns money.",
+      "To show seeds cost more than gold."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "Why does the author include the example of the research organisation in paragraph 8?",
+    "ans": "A",
+    "why": "Đoạn 8 minh họa việc dùng hạt dự phòng để xây dựng lại bộ sưu tập.",
+    "opts": [
+      "To show the vault protected a seed collection.",
+      "To compare two countries’ climates.",
+      "To explain how to build a seed bank.",
+      "To show how new crops were discovered."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "Which sentence best expresses the central idea of the passage?",
+    "ans": "C",
+    "why": "Đoạn 2, 3 và 9 cho thấy bảo tồn đa dạng cây trồng giúp bảo vệ nguồn lương thực.",
+    "opts": [
+      "Seed banks mainly study plant diseases.",
+      "Farmers should grow only the strongest crops.",
+      "Crop diversity protects future food supplies.",
+      "Cold places are best for growing crops."
+    ],
+    "inst": "Read “A Vault for the Future” and choose the correct answer."
+  },
+  {
+    "p": "How do the natural environment and technology work together to protect the seeds? Use evidence from paragraph 6 to support your answer.",
+    "criteria": [
+      "Nêu được sự phối hợp giữa thiết bị làm lạnh và môi trường tự nhiên.",
+      "Dẫn chứng đoạn 6 về mức −18°C và đất đóng băng.",
+      "Giải thích vì sao môi trường lạnh giúp bảo vệ hạt nếu máy tạm ngừng."
+    ],
+    "example": "The vault uses both technology and natural cold to protect the seeds. Paragraph 6 says that cooling equipment keeps them at −18°C and that the surrounding ground contains permafrost. If the equipment stops working for a while, the cold ground helps keep the seeds cool.",
+    "inst": "Use complete sentences. Answer, give textual evidence and explain it."
+  },
+  {
+    "p": "Why might older varieties of crops become important to farmers in the future? Use evidence from paragraph 2 or 3 to support your answer.",
+    "criteria": [
+      "Giải thích giá trị của giống cây cũ.",
+      "Dùng dẫn chứng về chịu hạn, kháng bệnh hoặc nguy cơ phụ thuộc ít giống ở đoạn 2 hoặc 3.",
+      "Nêu cách đặc tính đó có thể giúp nông dân trong tương lai."
+    ],
+    "example": "Older varieties may have useful qualities that common crops lack. Paragraph 2 explains that some rice varieties need little water while others resist diseases. If water becomes scarce, farmers could grow a variety that needs less water and still produce food.",
+    "inst": "Use complete sentences. Answer, give textual evidence and explain it."
+  },
+  {
+    "p": "How does the Svalbard Global Seed Vault help protect the future of the world’s food supply?",
+    "inst": "Protecting the Future of Food · Write 100–150 words.",
+    "criteria": [
+      "clearly answer the question;",
+      "include at least two relevant details from the passage;",
+      "explain how those details support your main idea;",
+      "organise your ideas logically and include a concluding sentence;",
+      "use complete sentences and appropriate spelling, grammar and punctuation."
+    ],
+    "example": "The Svalbard Global Seed Vault helps protect our future food supply by saving copies of many different seeds. These copies give farmers and scientists more choices when problems arise. For example, paragraph 2 explains that some types of rice grow well with little water. Saving these seeds could help farmers grow food during a drought. The vault also helps when a seed bank is lost. According to paragraph 8, a research group could no longer reach its seed bank because of war. It used seeds from Svalbard to rebuild its collections in Morocco and Lebanon. By keeping backup seeds safe, the vault gives future generations a way to recover from disasters and grow the food they need."
+  }
+]
+const passage=["Imagine a building filled with millions of tiny objects that could help feed people hundreds of years from now. These objects are not made of gold, silver or other expensive materials. They are seeds. Deep inside a mountain in Svalbard, a group of Norwegian islands in the Arctic, stands the Svalbard Global Seed Vault. Opened in 2008, this unusual building was created to protect the future of the world’s food supply.", "Around the world, there are thousands of different varieties of food crops, including rice, wheat and beans. Although two varieties of the same crop may look similar, they can have very different qualities. One variety of rice might grow well with little water, while another might be better at surviving certain diseases. These differences are valuable because they give farmers and scientists more options when growing food in difficult conditions.", "Over time, many farmers have started growing fewer varieties of crops. They often choose plants that produce more food or are easier to grow and sell. Although this can be beneficial, it also creates risks. If farmers depend on only a few varieties, a new disease could damage a large part of their food supply. Older varieties that are no longer widely grown might contain qualities that could help solve such problems.", "Many countries and research organisations keep collections of seeds in special facilities called seed banks. However, these collections are not always safe. Fires, floods, wars and equipment failures can damage or destroy them. The Svalbard Seed Vault provides a solution to this problem. Seed banks send extra copies of their seeds to Svalbard, where they are stored in case the original collections are lost or become unavailable.", "Before the seeds are sent to Svalbard, they must be carefully prepared. They are dried and placed inside special sealed packets that prevent moisture from entering. The packets are then placed in labelled boxes and stored on shelves inside the vault. Keeping seeds cold and dry slows down natural processes that cause them to lose their ability to grow. Under suitable conditions, many seeds can survive for decades or even centuries.", "Svalbard was carefully chosen because of its naturally cold environment. The ground surrounding the vault contains permafrost, which is ground that remains frozen for at least two years. Inside the mountain, special cooling equipment keeps the seeds at minus 18 degrees Celsius. The naturally cold surroundings provide extra protection if the cooling equipment temporarily stops working.", "The Seed Vault operates in a similar way to a bank that stores people’s valuable possessions. Organisations that send seeds to the vault remain the owners of those seeds. Only the organisation that deposited a collection has the right to take it back. This system allows organisations from different countries to store their seeds in the same facility without losing control of their valuable collections.", "The importance of the vault became clear in 2015. A research organisation had lost access to its original seed bank because of the war in Syria. Fortunately, it had already sent copies of its seeds to Svalbard. The organisation recovered seeds from the vault and used them to rebuild its collections in Morocco and Lebanon. Some of the newly grown seeds were later returned to Svalbard for safekeeping. The backup system had worked exactly as intended.", "The Seed Vault cannot solve every problem facing the world’s farmers. Scientists must still study plants, and farmers must continue to grow and protect different crops. However, by keeping valuable seeds safe, the vault gives future generations access to plant varieties that might otherwise disappear. Its greatest treasure is not what the seeds are worth today, but what they may help people achieve tomorrow."]
+</script>
+<script>
+const MINUTES = 90;
+
+const art=`<svg viewBox="0 0 330 250" aria-hidden="true"><circle cx="165" cy="122" r="112" fill="#483482"/><g transform="rotate(-9 160 120)"><rect x="80" y="31" width="158" height="199" rx="14" fill="#88ebd0"/><rect x="75" y="23" width="158" height="199" rx="14" fill="#fffdf7"/><path d="M99 23v199" stroke="#eecac1" stroke-width="2"/><path d="M70 51h15m-15 29h15m-15 29h15m-15 29h15m-15 29h15m-15 29h15" stroke="#7299e9" stroke-width="7" stroke-linecap="round"/><text x="116" y="94" fill="#483482" font-size="48" font-weight="bold">LA</text><path d="M118 121h91m-91 22h69m-69 22h91m-91 22h47" stroke="#c9d7f1" stroke-width="7" stroke-linecap="round"/></g><g transform="rotate(32 242 130)"><rect x="230" y="37" width="25" height="157" rx="5" fill="#ffc056"/><path d="M230 57h25" stroke="#ec7756" stroke-width="9"/><path d="M230 192h25l-13 30z" fill="#ffe4af"/><path d="M237 210h10l-5 12z" fill="#122647"/></g><path d="M42 24l5 17 17 5-17 4-5 18-5-18-17-4 17-5zM286 161l5 17 17 5-17 4-5 18-5-18-17-4 17-5z" fill="#ffda75"/></svg>`
+const $=id=>document.getElementById(id),letters='ABCDEFGH',key='la-6-hk1-v1'
+const nums=rows.map((_,i)=>i+1),mc=nums.slice(0,72),essay=nums.slice(72)
+const q=n=>rows[n-1],group=n=>n<=34?0:n<=64?1:n<=74?2:3
+const groups=['Vocabulary','Grammar & Composition','Reading','Writing']
+const weight=n=>n<=72?0.1:n===75?2:0.4
+const norm=x=>String(x||'').trim().toLowerCase().replace(/[.!?]+$/,'').trim().replace(/\s+/g,' ')
+let s
+try{s=JSON.parse(localStorage.getItem(key))}catch{}
+function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{}}
+function begin(){s={n:1,a:{},flags:{},marks:{},end:Date.now()+MINUTES*60000,done:false};save();draw();scrollTo(0,0)}
+const answered=n=>!!s.a[n]?.trim(),count=()=>nums.filter(answered).length
+const correct=n=>n<=72&&[q(n).ans,...(q(n).accept||[])].map(norm).includes(norm(s.a[n]))
+const pending=n=>n>72&&answered(n)&&!s.marks[n]?.confirmed
+function points(n){
+ if(n<=72)return correct(n) ? 0.1 : 0
+ if(!answered(n)||pending(n))return 0
+ return weight(n)*s.marks[n].items.length/q(n).criteria.length
+}
+const sum=ns=>ns.reduce((total,n)=>total+points(n),0)
+const fmt=x=>Number(x.toFixed(2)).toLocaleString('vi-VN')
+function review(n){return n<=72?!correct(n):points(n)<weight(n)}
+function tick(){if(!s)return;if(s.done){$('clock').textContent='Đã nộp';return}let t=Math.ceil((s.end-Date.now())/1000);if(t<=0){finish(true);return}$('clock').textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':');$('clock').style.color=t<=300?'#aa311a':''}
+
+function jump(n){s.n=n;
+  save();
+  draw();$('paper').scrollIntoView()}
+
+function finish(auto){if(s.done)return;$('modal').close();s.done=true;window.PracticeHub?.save('la',String(s.end),mc.filter(correct).length,mc.length);s.auto=auto;s.n=essay.find(pending)||nums.find(review)||1;
+  save();
+  draw();scrollTo(0,0)}
+
+function ask(retry){$('title').textContent=retry?'Làm lại từ đầu?':'Nộp bài ngay?';$('message').textContent=retry?'Kết quả lần này sẽ được thay bằng một lượt thi mới.':'Bạn đã làm '+count()+'/75 câu. Còn '+(75-count())+' câu trống và '+nums.filter(i=>s.flags[i]).length+' câu đánh dấu. Sau khi nộp, hãy đối chiếu các ý tự luận để tính điểm.';$('confirmBtn').textContent=retry?'Làm lại':'Nộp bài';$('confirmBtn').onclick=()=>{$('modal').close();retry?begin():finish(false)};$('modal').showModal()}
+
+function summary(){
+ const left=essay.filter(pending)
+ return art+`<div><strong>${s.auto?'HẾT GIỜ · ĐÃ NỘP':'KẾT QUẢ LUYỆN TẬP'}</strong>
+ <h1>${left.length?'Tạm tính · ':''}${fmt(sum(nums))} / 10</h1>
+ <p>Tự động ${fmt(sum(mc))}/7,2 · Tự chấm ${fmt(sum(essay))}/2,8<br>${left.length?'Còn '+left.length+' câu tự luận cần tự chấm.':'Đúng '+mc.filter(correct).length+'/72 câu chấm tự động · Bỏ trống '+(75-count())+' câu'}</p>
+ ${left.length?`<button class=go onclick="jump(${left[0]})">Tự chấm tiếp →</button> `:''}<button class=go onclick="ask(true)">Làm lại ↻</button></div>`
+}
+function map(){
+ const done=s.done
+ $('map').innerHTML=`<div class=row><b>${done?'Đã trả lời':'Tiến độ'}</b><b>${count()}/75</b></div>
+ <progress max=75 value=${count()}></progress>`+
+ (done?groups.map((name,j)=>{const ns=nums.filter(n=>group(n)===j);return `<div class="row tiny">${name}<b>${fmt(sum(ns))}/${fmt(ns.reduce((a,i)=>a+weight(i),0))}</b></div>`}).join(''):'')+
+ `<div class=grid>${nums.map(n=>{
+ const state=!answered(n)?'':!done?'filled':pending(n)?'mark':!review(n)?'ok':points(n)>0?'partial':'bad'
+ return `<button aria-label="Câu ${n}" class="${n===s.n?'current ':''}${s.flags[n]?'flag ':''}${state}" onclick="jump(${n})">${n}</button>`
+ }).join('')}</div><small>${done?'Xanh lá · đủ điểm<br>Vàng · chờ tự chấm<br>Tím · đúng một phần<br>Đỏ · chưa đúng':'Xanh · đã làm　 Chấm cam · đánh dấu'}<br>Trắng · bỏ trống</small>`+
+ (done?'<button class="full" onclick="scrollTo(0,0)">Xem tổng điểm ↑</button>':'<button class="full" onclick="blank()">Tới câu chưa làm</button>')
+}
+function blank(){let n=nums.find(i=>!answered(i));if(n)jump(n);else ask(false)}
+
+function choose(v){if(s.done)return;if(Date.now()>=s.end){finish(true);return}
+  s.a[s.n]=v;
+  save();
+  map();document.querySelectorAll('.opt').forEach((el,i)=>{el.classList.toggle('sel',letters[i]===v);el.setAttribute('aria-pressed',letters[i]===v)})}
+
+function flag(){s.flags[s.n]=!s.flags[s.n];
+  save();
+  draw()}
+
+function nextReview(){
+ const items=essay.some(pending)?essay.filter(pending):nums.filter(review)
+ const n=items.find(i=>i>s.n)||items[0]
+ if(n&&n!==s.n)jump(n);else scrollTo(0,0)
+}
+function markItem(i,on){
+ let m=s.marks[s.n]??={items:[]}
+ m.items=m.items.filter(x=>x!==i)
+ if(on)m.items.push(i)
+ m.confirmed=false
+ save();updateScores()
+}
+function updateScores(){
+ $('hero').innerHTML=summary();map()
+ const n=s.n,m=s.marks[n]
+ $('rubricScore').textContent=(m?.confirmed?'Đã ghi ':'Dự kiến ')+fmt(weight(n)*(m?.items.length||0)/q(n).criteria.length)+'/'+fmt(weight(n))+' điểm'
+ $('record').textContent=m?.confirmed?'Tiếp tục →':'Xác nhận điểm'
+}
+function record(){
+ let m=s.marks[s.n]??={items:[]}
+ if(m.confirmed){nextReview();return}
+ m.confirmed=true;save();draw()
+ $('rubricScore').scrollIntoView({block:'center'})
+}
+function rubric(n){
+ const r=q(n),can=answered(n)
+ return `<section><h3>${can?'Đối chiếu bài của bạn':'Gợi ý trả lời · bỏ trống (0 điểm)'}</h3>
+ ${can?'<p>Đánh dấu những ý bạn đã viết đúng, kể cả khi diễn đạt khác. Mỗi ý có giá trị như nhau.</p>':''}
+ ${r.criteria.map((x,i)=>`<label>${can?`<input type=checkbox ${s.marks[n]?.items.includes(i)?'checked':''} onchange="markItem(${i},this.checked)">`:'• '}${x}</label>`).join('')}
+ ${r.example?`<details><summary>Bài tham khảo</summary><p>${r.example}</p></details>`:''}
+ ${can?'<div class=row><b id=rubricScore></b><button id=record class=primary onclick="record()"></button></div>':''}</section>`
+}
+function wordCount(text){
+ const words=text.trim()?text.trim().split(/\s+/).length:0
+ $('words').textContent=words+' từ · '+(words<100?'Còn thiếu '+(100-words):words>150?'Vượt '+(words-150):'Đủ 100–150 từ ✓')
+}
+function draw(){
+ let n=s.n,d=s.done,r=q(n),v=s.a[n]||''
+ $('hero').hidden=!d;if(d)$('hero').innerHTML=summary()
+ $('submit').hidden=d
+ $('bodybox').innerHTML=`<div class=layout><article id=paper>
+ <div class=row id=topline><span class=tag>${groups[group(n)]+' · '+n+'/75'}</span><button id=jump onclick="$('map').scrollIntoView()">75 câu</button>
+ ${d?'':`<button class="${s.flags[n]?'mark':''}" onclick="flag()">⚑ ${s.flags[n]?'Bỏ dấu':'Đánh dấu'}</button>`}</div>
+ ${n>=65?`<details class="passage" open><summary>A Vault for the Future · Bài đọc</summary><div tabindex="0" lang="en">${passage.map((x,j)=>'<p><b>'+(j+1)+'.</b> '+x+'</p>').join('')}</div></details>`:''}
+ ${r.inst?'<div class="directions" lang="en">'+r.inst+'</div>':''}
+ <h2 lang="en" class="${r.p.length>260?'long':''}">${r.p}</h2>
+ ${r.bank?'<section class="bank">'+r.bank.map(x=>'<b>'+x+'</b>').join('')+'</section>':''}
+ ${n===75?`<ul lang="en">${r.criteria.map(c=>'<li>'+c+'</li>').join('')}</ul><details><summary>Plan your response · Dàn ý (không tính điểm)</summary><textarea id=notes placeholder="Main idea → Evidence 1 → Explain → Evidence 2 → Explain → Conclusion" ${d?'readonly':''} oninput="s.notes=this.value;save()"></textarea></details><b>Final response</b> <span id=words></span>`:''}
+ ${r.opts?r.opts.map((o,j)=>`<button class="opt ${d?letters[j]===r.ans?'ok':v===letters[j]?'bad':'':v===letters[j]?'sel':''}" aria-pressed="${v===letters[j]}" ${d?'style="opacity:1" disabled':''} onclick="choose('${letters[j]}')"><b>${letters[j]}</b><span>${o}${d&&v===letters[j]?' · Bạn chọn':''}</span></button>`).join(''):`<textarea id=writing lang=en class="${n<=72?'short':n===75?'essay':''}" aria-label="Câu trả lời" placeholder="${d?'Chưa trả lời':n<=72?'Nhập từ hoặc cụm từ…':'Write your answer here…'}" ${d?'readonly':''} oninput="choose(this.value);if(s.n===75)wordCount(this.value)"></textarea>`}
+ ${!d?'':n>72?rubric(n):`<div class="exp ${correct(n)?'ok':'bad'}"><b>${correct(n)?'Đúng':!answered(n)?'Bỏ trống':'Chưa đúng'} · Đáp án ${r.ans}</b><br>${r.why}</div>`}
+ <footer><button ${n===1?'disabled':''} onclick="jump(${n-1})">← Trước</button>${d&&nums.some(review)?'<button onclick="nextReview()">Ôn tiếp</button>':''}${n<75?`<button class=primary onclick="jump(${n+1})">Tiếp →</button>`:d?'<button onclick="scrollTo(0,0)">Điểm</button>':'<button class=primary onclick="ask(false)">Nộp bài</button>'}</footer>
+ </article><aside id=map></aside></div>`
+ if(!r.opts)$('writing').value=v
+ if(n===75){$('notes').value=s.notes||'';wordCount(v)}
+ if(d&&n>72&&answered(n))updateScores();else map()
+ tick()
+}
+if(s)draw();else{
+ $('hero').innerHTML=art+`<div><strong>LANGUAGE ARTS 6</strong><h1>Ôn tập cuối kì I</h1><p>75 câu　 ·　90 phút　 ·　10 điểm</p><button class=go onclick="begin()">Bắt đầu làm bài　→</button></div>`
+ $('bodybox').innerHTML=`<article><h2>Nội dung ôn tập</h2>${groups.map((x,j)=>`<div class="row topic"><span class=tag>${['01–34','35–64','65–74','75'][j]}</span><b>${x}</b><small>${['3,4 điểm','3 điểm','1,6 điểm','2 điểm'][j]}</small></div>`).join('')}
+ <p>72 câu chấm tự động · 2 câu dẫn chứng và 1 bài viết 100–150 từ tự chấm theo ý. Đáp án và thang điểm do người soạn bài luyện đề xuất.</p>
+ <small>Bài tự lưu trong trình duyệt. Đồng hồ chạy cả khi đổi tab. Hết giờ bài tự nộp.</small></article>`
+}
+setInterval(tick,500)
+
+</script>
+</body></html>

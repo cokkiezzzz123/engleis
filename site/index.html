@@ -1,0 +1,26 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Góc luyện thi lớp 6</title><script>
+/* SPDX-License-Identifier: MIT */
+window.PracticeHub=(()=>{
+ const themeKey='engleis.hub.theme.v1', historyKey='engleis.hub.scores.v1';
+ const sys=()=>matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+ const get=key=>{try{return localStorage.getItem(key);}catch{return null;}};
+ const set=(key,value)=>{try{localStorage.setItem(key,value);return true;}catch{return false;}};
+ function theme(value){document.documentElement.dataset.theme=value;document.querySelectorAll('[data-theme-toggle]').forEach(b=>{b.setAttribute('aria-pressed',String(value==='dark'));});}
+ theme(get(themeKey)||sys());
+ document.addEventListener('DOMContentLoaded',()=>{theme(get(themeKey)||sys());document.querySelectorAll('[data-theme-toggle]').forEach(b=>b.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';set(themeKey,next);theme(next);}));});
+ function history(){try{const rows=JSON.parse(get(historyKey)||'[]');return Array.isArray(rows)?rows.filter(x=>x&&(x.subject==='english'||x.subject==='gdcd'||x.subject==='la')&&Number.isInteger(x.correct)&&Number.isInteger(x.total)&&x.total>0&&x.correct>=0&&x.correct<=x.total&&Number.isFinite(x.date)):[];}catch{return [];}}
+ function save(subject,id,correct,total,date=Date.now()){
+  const rows=history();if(rows.some(x=>x.subject===subject&&x.id===id))return true;
+  return set(historyKey,JSON.stringify([{subject,id,correct,total,date},...rows].slice(0,100)));
+ }
+ return {history,save};
+})();
+
+</script><style>
+:root{color-scheme:light;--bg:#eef2f7;--ink:#17283f;--paper:#fff;--muted:#435975;--line:#c9d4e3;--link:#183f86}html[data-theme=dark]{color-scheme:dark;--bg:#101a29;--ink:#eaf0fa;--paper:#182739;--muted:#b9cbe4;--line:#526a85;--link:#a4c9ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}main{max-width:950px;margin:auto;padding:clamp(14px,4vw,40px)}header{background:#142e53;color:#fff;border-radius:24px;padding:clamp(18px,5vw,46px)}.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}.tag{font-weight:800;color:#b8eff2;letter-spacing:.06em}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}h1{font-size:clamp(30px,6vw,52px);line-height:1.12;margin:.25em 0}.card,section{border:1px solid var(--line);background:var(--paper);border-radius:18px;padding:20px}.card{display:block;text-decoration:none;color:var(--ink);border-top:5px solid #4a73db}.civ{border-top-color:#24807a}.la{border-top-color:#9b5499}.card:hover{border-color:var(--link)}small,p{color:var(--muted)}header p{color:#e0ecff;margin-bottom:0}.go{color:var(--link);font-weight:800}h2{margin:0 0 8px;font-size:1.45rem}button{min-height:42px;background:#182e51;color:#fff;border:1px solid #b3c9e9;border-radius:9px;padding:8px 12px;cursor:pointer;font:inherit;font-weight:700}a:focus-visible,button:focus-visible{outline:3px solid #c56a12;outline-offset:3px}ol{padding-left:1.5em}li{border-bottom:1px solid var(--line);padding:7px 0}li:last-child{border:0}@media(max-width:720px){.grid{grid-template-columns:1fr}} 
+</style></head><body><main><header><div class="top"><span class="tag">LỚP 6 · HỌC KỲ I</span><button type="button" data-theme-toggle aria-pressed="false">Chế độ tối</button></div><h1>Góc luyện thi</h1><p>Chọn một môn để bắt đầu. Mỗi đề có 90 phút.</p></header><nav class="grid" aria-label="Chọn môn"><a class="card" href="./english.html"><h2>Tiếng Anh</h2><p>50 câu · Global Success, Units 4–6</p><span class="go">Mở đề Tiếng Anh →</span></a><a class="card civ" href="./gdcd.html"><h2>Giáo dục công dân</h2><p>24 trắc nghiệm · 8 tự luận</p><span class="go">Mở đề GDCD →</span></a><a class="card la" href="./la.html"><h2>Language Arts</h2><p>75 câu · Đọc hiểu, ngôn ngữ và viết</p><span class="go">Mở đề Language Arts →</span></a></nav><section aria-labelledby="scores"><h2 id="scores">Lịch sử điểm</h2><small>Lưu trên trình duyệt này từ các bài nộp sau khi cập nhật. GDCD và Language Arts chỉ lưu phần chấm tự động.</small><p id="empty">Chưa có bài nào được lưu.</p><ol id="results" hidden></ol></section></main><script>
+const rows=window.PracticeHub.history().slice(0,15), list=document.getElementById('results');
+if(rows.length){document.getElementById('empty').hidden=true;list.hidden=false;for(const row of rows){const line=document.createElement('li');const num=(10*row.correct/row.total).toLocaleString('vi-VN',{maximumFractionDigits:2});const date=new Date(row.date).toLocaleDateString('vi-VN');line.textContent=({english:'Tiếng Anh',gdcd:'GDCD (trắc nghiệm)',la:'Language Arts (chấm tự động)'}[row.subject])+' · '+num+'/10 · '+row.correct+'/'+row.total+' câu · '+date;list.append(line);}}
+</script></body></html>
+
